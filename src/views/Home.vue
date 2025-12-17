@@ -10,6 +10,19 @@ const state = reactive({
   memos: []
 });
 
+// 메모 데이터 삭제
+const remove = (id) => {
+  if (!window.confirm('삭제하시겠습니까?')) {
+    return;
+  }
+
+  // 데이터 삭제
+  storageService.delItem(id);
+
+  // 데이터 로드
+  state.memos = storageService.getItems();
+}
+
 // 커스텀 생성 훅
 (async function onCreated() {
   state.memos = storageService.getItems();
@@ -26,7 +39,7 @@ const state = reactive({
             <!-- 메모 제목 -->
             <b>{{ m.title }}</b>
             <div>
-              <span role="button">삭제</span> <!-- 추후 구현 -->
+              <span class="delete-btn" role="button" @click.prevent="remove(m.id)">삭제</span> <!-- ① -->
             </div>
           </div>
           <!-- 메모 내용 -->
@@ -40,7 +53,8 @@ const state = reactive({
 
 <style lang="scss" scoped>
 .memo-list {
-  .item { // ①
+  .item {
+    position: relative; // 🔥 카드 내부 기준
     background: #f8f9fa;
     border: 1px solid #eee;
     display: block;
@@ -52,9 +66,18 @@ const state = reactive({
     &:hover {
       border-color: #aaa;
     }
+
+    // .delete-btn {
+    // position: absolute;
+    // top: 15px;
+    // right: 12px;
+    // font-size: 13px;
+    // color: #dc3545;
+    // cursor: pointer;
+    // }
   }
 
-  .add { // ②
+  .add {
     display: block;
     padding: 25px;
     border: 1px solid #eee;

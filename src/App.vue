@@ -13,7 +13,7 @@
         <router-view></router-view>
       </main>
       <!-- 푸터 -->
-      <footer class="pt-4 mt-4 border-top">&copy; 2024. Memo. All rights reserved.</footer>
+      <footer class="pt-4 mt-4 border-top"></footer>
     </div>
   </div>
 </template>
